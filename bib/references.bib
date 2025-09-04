@@ -1,0 +1,303 @@
+@article{Berloco2025,
+  number = {01},
+  title = {A multimodal framework for assessing the link between pathomics, transcriptomics, and pancreatic cancer mutations},
+  keywords = {Multimodal Analysis, Pathomics, Transcriptomics, Pancreatic Cancer, Explainability},
+  abstract = {In Pancreatic Ductal Adenocarcinoma (PDAC), predicting genetic mutations directly from histopathological
+images using Deep Learning can provide valuable insights. The combination of several omics can provide further
+knowledge on mechanisms underlying tumor biology. This study aimed at developing an explainable multimodal
+pipeline to predict genetic mutations for the KRAS, TP53, SMAD4, and CDKN2A genes, integrating pathomic
+features with transcriptomics from two independent datasets, the TCGA-PAAD, assumed as training set, and the
+CPTAC-PDA, as external validation set. Large and small configurations of CLAM (Clustering-constrained Attention Multiple Instance Learning) models were evaluated with three different feature extractors (ResNet50, UNI,
+and CONCH). RNA-seq data were pre-processed both conventionally and using three autoencoder architectures.
+The processed transcript panels were input into machine learning (ML) models for mutation classification.
+Attention maps and SHAP were employed, highlighting significant features from both data modalities. A fusion
+layer or a voting mechanism combined the outputs from pathomic and transcriptomic models, obtaining a
+multimodal prediction. Performance comparisons were assessed by Area Under Receiver Operating Characteristic (AUROC) and Precision-Recall (AUPRC) curves. On the validation set, for KRAS, multimodal ML achieved
+0.92 of AUROC and 0.98 of AUPRC. For TP53, the multimodal voting model achieved 0.75 of AUROC and 0.85 of
+AUPRC. For SMAD4 and CDKN2A, transcriptomic ML models achieved AUROC of 0.71 and 0.65, while multimodal ML showed AUPRC of 0.39 and 0.37, respectively. This approach demonstrated the potential of combining
+pathomics with transcriptomics, offering an interpretable framework for predicting key genetic mutations in
+PDAC.},
+  author = {Francesco Berloco and Gian Maria Zaccaria and Nicola Altini and Simona Colucci and Vitoantonio Bevilacqua},
+  year = {2025},
+  journal = {Computerized Medical Imaging and Graphics},
+  doi = {10.1016/j.compmedimag.2025.102526},
+  url = {https://doi.org/10.1016/j.compmedimag.2025.102526},
+  note = {Contribution: Contribution: 提出可解释的双模态框架，将胰腺癌病理图像与转录组结合预测 KRAS、TP53、SMAD4、CDKN2A 突变；系统比较多种特征提取器、降维方法与融合策略，并在外部队列验证；KRAS 突变预测融合后显著优于单模态},
+  model = {ResNet50, UNI, CONCH; CLAM (Small/Large); 自编码器 (64/128/256维), DEG; RF, XGB, MLP; 多模态融合 (投票, 特征拼接, MMANN)},
+  dataset = {TCGA-PAAD (训练/内部验证), CPTAC-PDA (外部验证); 对齐后TCGA 162张WSI, CPTAC 167张WSI, 外部验证116例有全模态数据},
+  metrics = {KRAS: 多模态XGB AUROC=0.92, AUPRC=0.98; TP53: 多模态投票 AUROC=0.75, AUPRC=0.85; SMAD4: 转录组AUROC≈0.71, AUPRC≈0.25-0.39; CDKN2A: 转录组AUROC≈0.65, AUPRC≈0.31-0.37}
+}
+
+@article{Aouad2025,
+  number = {02},
+  title = {Early Detection of Pancreatic Cancer Using Multimodal Learning on Electronic Health Records},
+  keywords = {},
+  abstract = {Pancreatic ductal adenocarcinoma (PDAC) is one of the deadliest cancers, and early detection remains a major clinical challenge due to the absence of specific symptoms and
+reliable biomarkers. In this work, we propose a new multimodal approach that integrates
+longitudinal diagnosis code histories and routinely collected laboratory measurements from
+electronic health records to detect PDAC up to one year prior to clinical diagnosis. Our
+method combines neural controlled differential equations to model irregular lab time series, pretrained language models and recurrent networks to learn diagnosis code trajectory
+representations, and cross-attention mechanisms to capture interactions between the two
+modalities. We develop and evaluate our approach on a real-world dataset of nearly 4,700
+patients and achieve significant improvements in AUC ranging from 6.5% to 15.5% over
+state-of-the-art methods. Furthermore, our model identifies diagnosis codes and laboratory
+panels associated with elevated PDAC risk, including both established and new biomarkers.},
+  author = {Mosbah Aouad and Anirudh Choudhary and Awais Farooq and Steven Nevers and Lusine Demirkhanyan and Bhrandon Harris and Suguna Pappu and Christopher Gondi and Ravishankar Iyer},
+  year = {2025},
+  journal = {Proceedings of Machine Learning Research 298:1–22, MLHC 2025 (Conference Paper)},
+  doi = {10.48550/arXiv.2508.06627},
+  url = {https://arxiv.org/abs/2508.06627},
+  note = {Contribution: 提出一种多模态学习框架，整合EHR中的纵向诊断代码和实验室检验时间序列，使用神经控制微分方程（NCDE）和跨注意力机制进行融合，实现在临床诊断前6-12个月对胰腺癌的早期检测，性能显著优于现有最佳方法},
+  model = {神经控制微分方程（NCDE）, BioGPT, Bi-LSTM, 跨注意力融合机制, 多层感知机（MLP）},
+  dataset = {OSF Saint Francis医疗中心EHR数据; 4,694名患者（535例PDAC病例）; 35项实验室检验（分为代谢、CBC、肝、脂质4个面板）; 纵向诊断代码（ICD-10）序列},
+  metrics = {AUC@6mo=0.738 (±0.012), AUC@12mo=0.680 (±0.017); 较最佳单模态基线（GrpNN）提升11.14% (6mo) 和 5.4% (12mo); 较最佳诊断代码基线（CancerRiskNet）提升12.33% (6mo) 和 15.5% (12mo)}
+}
+
+@article{Maruf2025,
+  number = {03},
+  title = {Enhanced Breast Cancer Diagnosis Using Multimodal Feature Fusion with Radiomics and Transfer Learning},
+  keywords = {medical imaging, breast cancer, feature engineering, radiomics analysis, deep learning, transfer learning},
+  abstract = {This study aims to overcome existing
+challenges by improving model accuracy and robustness through enhanced data augmentation and the integration of radiomics and deep learning features from the CBIS-DDSM
+dataset. To mitigate overfitting and improve model generalization, data augmentation
+techniques were applied. The PyRadiomics library was used to extract radiomics features,
+while transfer learning models were employed to derive deep learning features from the
+augmented training dataset. For radiomics feature selection, we compared multiple supervised feature selection methods, including RFE with random forest and logistic regression,
+ANOVA F-test, LASSO, and mutual information. Embedded methods with XGBoost, LightGBM, and CatBoost for GPUs were also explored. Finally, we integrated radiomics and
+deep features to build a unified multimodal feature space for improved classification performance. Based on this integrated set of radiomics and deep learning features, 13 pre-trained
+transfer learning models were trained and evaluated, including various versions of ResNet
+(50, 50V2, 101, 101V2, 152, 152V2), DenseNet (121, 169, 201), InceptionV3, MobileNet, and
+VGG (16, 19). Results: Among the evaluated models, ResNet152 achieved the highest
+classification accuracy of 97%, demonstrating the potential of this approach to enhance
+diagnostic precision. Other models, including VGG19, ResNet101V2, and ResNet101,
+achieved 96% accuracy, emphasizing the importance of the selected feature set in achieving
+robust detection. Conclusions: Future research could build on this work by incorporating
+Vision Transformer (ViT) architectures and leveraging multimodal data (e.g., clinical data,
+genomic information, and patient history). This could improve predictive performance
+and make the model more robust and adaptable to diverse data types. Ultimately, this
+approach has the potential to transform breast cancer detection, making it more accurate
+and interpretable.},
+  author = {Nazmul Ahasan Maruf and Abdullah Basuhail and Muhammad Umair Ramzan},
+  year = {2025},
+  journal = {Diagnostics},
+  doi = {10.3390/diagnostics15172170},
+  url = {https://doi.org/10.3390/diagnostics15172170},
+  note = {Contribution: 提出面向乳腺X线良恶性判别的多模态融合框架，系统融合PyRadiomics放射组学与预训练CNN深特征；对RFE/RFECV、ANOVA、LASSO、互信息及XGBoost/LightGBM/CatBoost等特征选择方法做统一对比；对13个迁移学习模型进行同数据同流程的全面基准与统计检验（Bootstrap、Friedman+Nemenyi、TOST与McNemar）；ResNet152在内部验证上取得最优（Acc=97%、AUC=99.30）并给出训练稳定性与误差分布分析；公开实现代码与后续ViT+多源临床/基因信息的扩展方向},
+  model = {VGG16/19; ResNet50/101/152; ResNet50V2/101V2/152V2; DenseNet121/169/201; InceptionV3; MobileNet; 深特征提取采用GlobalAveragePooling2D; 顶层约30\%解冻微调; Adam(lr=1e-5), L2=0.01, Dropout=0.3, 早停},
+  dataset = {CBIS-DDSM（含ROI与标注）；文中描述包含2620例，表中原始图像合计3284张；数据增强后每类约8498张；按80/10/10划分，最终约训练13600、验证1700、测试1700；统一预处理（224×224/299×299、归一化、高斯滤波、配准）},
+  metrics = {总体：Acc, Prec, Rec, Spec, F1, AUC; 最优ResNet152：Acc=97\%, Prec=97\%, Rec=98\%, Spec=96\%, F1=97\%, AUC=99.30（约40 epoch）；次优VGG19/ResNet101/ResNet101V2/DenseNet169/201：Acc≈95–96\%, AUC≈98.6–99.2; 统计：Bootstrap 95\% CI, Friedman+Nemenyi显著优于轻量模型，TOST显示ResNet152与VGG16在±2\%精度区间等效，McNemar揭示误差模式差异}
+}
+
+@article{Xie2024,
+  number = {04},
+  title = {Improving diagnosis and outcome prediction of gastric cancer via multimodal learning using whole slide pathological images and gene expression},
+  keywords = {Gastric cancer, Multimodal learning, WSI, Gene expression, Interpretability analysis},
+  abstract = {For the diagnosis and outcome prediction of gastric cancer (GC), machine learning methods based on whole
+slide pathological images (WSIs) have shown promising performance and reduced the cost of manual analysis.
+Nevertheless, accurate prediction of GC outcome may rely on multiple modalities with complementary
+information, particularly gene expression data. Thus, there is a need to develop multimodal learning methods
+to enhance prediction performance. In this paper, we collect a dataset from Ruijin Hospital and propose a
+multimodal learning method for GC diagnosis and outcome prediction, called GaCaMML, which is featured by
+a cross-modal attention mechanism and Per-Slide training scheme. Additionally, we perform feature attribution
+analysis via integrated gradient (IG) to identify important input features. The proposed method improves
+prediction accuracy over the single-modal learning method on three tasks, i.e., survival prediction (by 4.9%
+on C-index), pathological stage classification (by 11.6% on accuracy), and lymph node classification (by 12.0%
+on accuracy). Especially, the Per-Slide strategy addresses the issue of a high WSI-to-patient ratio and leads to
+much better results compared with the Per-Person training scheme. For the interpretable analysis, we find
+that although WSIs dominate the prediction for most samples, there is still a substantial portion of samples
+whose prediction highly relies on gene expression information. This study demonstrates the great potential
+of multimodal learning in GC-related prediction tasks and investigates the contribution of WSIs and gene
+expression, respectively, which not only shows how the model makes a decision but also provides insights
+into the association between macroscopic pathological phenotypes and microscopic molecular features.},
+  author = {Yuzhang Xie and Qingqing Sang and Qian Da and Guoshuai Niu and Shijie Deng and Haoran Feng and Yunqin Chen and Yuan-Yuan Li and Bingya Liu and Yang Yang and Wentao Dai},
+  year = {2024},
+  journal = {Artificial Intelligence In Medicine},
+  doi = {10.1016/j.artmed.2024.102871},
+  url = {https://doi.org/10.1016/j.artmed.2024.102871},
+  note = {Contribution: 提出GaCaMML多模态框架，结合全切片病理图像(WSI)和基因表达数据，通过跨模态注意力机制和Per-Slide训练策略提升胃癌诊断与预后预测性能，解决高WSI-to-patient比例问题},
+  model = {ResNet50, 跨模态注意力机制, Transformer编码器, 注意力池化, Per-Slide训练策略},
+  dataset = {瑞金医院胃癌数据集; 95例患者; 846张WSI(40×放大); 基因表达数据来自GSE54129(231个基因,9个肿瘤通路); TCGA-LUAD数据集(437例,500张WSI)用于验证},
+  metrics = {生存预测C-index=0.613(提升4.9%); 病理分期分类准确率提升11.6%; 淋巴结分类准确率提升12.0%; 对比单模态方法(CLAM/ResNet/MLP)均有显著优势}
+}
+
+@article{LapuenteSantana2024,
+  number = {05},
+  title = {Integrating histopathology and transcriptomics for spatial tumor microenvironment profiling in a melanoma case study},
+  keywords = {},
+  abstract = {Local structures formed by cells in the tumor microenvironment (TME) play an important role in tumor
+development and treatment response. This study introduces SPoTLIghT, a computational framework
+providing a quantitative description of the tumor architecture from hematoxylin and eosin (H&E) slides.
+We trained a weakly supervised machine learning model on melanoma patients linking tile-level
+imaging features extracted from H&E slides to sample-level cell type quantifications derived from
+RNA-sequencing data. Using this model, SPoTLIghT provides spatial cellular maps for any H&E
+image, and converts them in graphs to derive 96 interpretable features capturing TME cellular
+organization. We show how SPoTLIghT’s spatial features can distinguish microenvironment subtypes
+and reveal nuanced immune infiltration structures not apparent in molecular data alone. Finally, we use
+SPoTLIghT to effectively predict patients’ prognosis in an independent melanoma cohort. SPoTLIghT
+enhances computational histopathology providing a quantitative and interpretable characterization of
+the spatial contexture of tumors.},
+  author = {Óscar Lapuente-Santana and Joan Kant and Federica Eduati},
+  year = {2024},
+  journal = {npj Precision Oncology},
+  doi = {10.1038/s41698-024-00749-w},
+  url = {https://doi.org/10.1038/s41698-024-00749-w},
+  note = {Contribution: 提出SPoTLIghT，弱监督地将H\&E图像瓦片特征与RNA-seq细胞定量关联，生成细胞概率图并转为空间图，提取96个可解释空间特征（ND、SP2、LCC、簇比例与簇间近邻度）以量化TME结构；与计算染色TIL高度一致（Dice=0.92, Jaccard=0.74），与10x Xenium呈中等相关；空间特征可区分免疫/纤维化亚型并在独立早期黑色素瘤队列预测1年生存（AUC=0.88）},
+  model = {PC-CHiP CNN瓦片特征（1536维）; 正则化多任务线性回归 MultiTask Lasso（弱监督）; 空间约束层次聚类（SCHC, Ward）; 图论指标（ND、SP2、LCC）与簇间近邻度 prox\_clust; 弹性网逻辑回归用于1年生存预测},
+  dataset = {TCGA-SKCM（379例，383张FF H\&E与RNA-seq；361例具TME亚型）；334张TCGA FFPE用于TIL一致性；CPTAC-CM（36例早期，79张FFPE H\&E，1年生存）；两例10x Xenium FFPE黑色素瘤（配套H\&E）; 瓦片512×512@20×},
+  metrics = {与Saltz TIL: Dice=0.92, Jaccard=0.74; 与Xenium: Spearman R≈0.62（T细胞）、0.52（CAF），其余弱–中等；TME亚型：多项空间特征显著区分D/F/IE/F/IE；预后：CPTAC-CM 1年生存 AUC=0.88，Acc=72\%, Sen=75\%, Spec=72\%; TCGA Cox：30/96空间特征与总生存显著相关（分期校正）}
+}
+
+
+@article{Kavitha2025,
+  number = {06},
+  title = {Multimodal CNN-Based Framework for Enhanced Detection and Classification of Skin Cancer and Cysts},
+  keywords = {Multimodal CNN Framework, Histopathological Slides, U-Net, ResNet, Cross-Modal Attention Mechanisms},
+  abstract = {The early and precise detection and classification
+of skin cancers and skin cystic lesions remain extremely
+important in the practice of dermatology. In this paper, we
+present a novel multimodal CNN framework that aims to
+improve diagnostic performance by fusing different types of
+data such as dermoscopic images and histopathological slides
+along with clinical information and optional genomic
+information. The method innovatively includes several novel
+steps: 1. Advanced Feature Extraction Networks: Uses
+dedicated CNN models such as U-Net for image segmentation
+and ResNet for feature extraction for dermoscopy and
+histopathology images. 2. Innovative Feature Fusion Networks:
+Leverages the techniques of cross-modal attention mechanisms
+to integrate features from different modalities to improve the
+prediction performance of the model. 3. Multi-Input CNN
+Architecture: Processes the clinical records through its network
+to obtain embeddings which are fused with the image features to
+examine the lesion along with the patient’s data. 4. Unified
+Detection and Classification Model: It utilizes a multi-task
+learning strategy that employs attention layers for important
+image sections and ensemble learning to integrate forecasts from
+different CNN models as it does joint lesion detection with
+simultaneous classification. The evaluation across different
+datasets indicates better accuracy, sensitivity and specificity
+than all previous methodologies making it more applicable in
+real hospitals. In doing so, it tackles difficult data fusion and
+computation problems thus greatly improving skin cancer as
+well as cystic lesion detection-classification hence enhancing
+both clinical procedure and patient outcome. },
+  author = {Kavitha A and Giri Sanjay, S and Devasagayan A},
+  year = {2025},
+  journal = {7th IEEE International Conference on Emerging Smart Computing and Informatics(Conference Paper)},
+  doi = {10.1109/ESCI63694.2025.10988092},
+  url = {https://ieeexplore.ieee.org/document/10988092},
+  note = {Contribution: 提出一种新颖的多模态CNN框架，整合皮肤镜图像、组织病理切片和临床数据，通过递归融合网络（RFN）、跨模态注意力机制和动态集成学习，显著提升皮肤癌和囊肿检测与分类的准确性和鲁棒性},
+  model = {DenseNet-201, U-Net++, MLP, 递归融合网络（RFN）, 跨模态递归注意力块（CMRAB）, 自监督多模态对比学习（SSMCL）, 动态集成学习（DELHV）},
+  dataset = {皮肤镜图像：ISIC数据集；组织病理切片：医学数据库；临床数据：患者年龄、家族史、病变生长记录等},
+  metrics = {准确率提升10-12%，灵敏度和特异性显著优于传统方法；使用混淆矩阵、训练准确率曲线和性能对比图进行评估}
+}
+
+@article{Benkirane2024,
+  number = {07},
+  title = {Multimodal CustOmics: A Unified and Interpretable Multi-Task Deep Learning Framework for Multimodal Integrative Data Analysis in Oncology},
+  keywords = {},
+  abstract = {Characterizing cancer poses a delicate challenge as it involves deciphering complex biological interactions within the tumor’s
+microenvironment. Histology images and molecular profiling of tumors are often available in clinical trials and can be leveraged
+to understand these interactions. However, despite recent advances in representing multimodal data for weakly supervised
+tasks in the medical domain, numerous challenges persist in achieving a coherent and interpretable fusion of whole slide
+images and multi-omics data. Each modality operates at distinct biological levels, introducing substantial correlations both
+between and within data sources. In response to these challenges, we propose a deep-learning-based approach designed to
+represent multimodal data for precision medicine in a readily interpretable manner. While demonstrating superior performance
+compared to state-of-the-art methods across multiple test cases, our approach also provides robust results and extracts various
+scores characterizing the activity of each modality and their interactions at the pathway and gene levels. The strength of our
+method lies in its capacity to unravel pathway activation through multimodal relationships and extend enrichment analysis to
+spatial data for supervised tasks. We showcase the efficiency and robustness of its predictive capacity and interpretation
+scores through an extensive exploration of multiple TCGA datasets and validation cohorts, underscoring its value in advancing
+our understanding of cancer.},
+  author = {Hakim Benkirane and Maria Vakalopoulou and David Planchard and Julien Adam and Ken Olaussen and Stefan Michiels and Paul-Henry Cournède},
+  year = {2024},
+  journal = {PLOS Computational Biology},
+  doi = {10.1371/journal.pcbi.1013012},
+  url = {https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1013012},
+  note = {Contribution: 提出CustOmics多模态框架，整合病理图像与多组学数据，通过通路-空间交互建模实现肿瘤分型与生存预测，在TCGA泛癌数据集上AUC达99.5%，生存预测C-index提升10.7%},
+  model = {超图编码器, 变分自编码器(VAE), 混合专家网络(MoE), 双线性池化, 模态dropout},
+  dataset = {TCGA泛癌(11768患者); TCGA-BRCA/COAD/STAD亚型队列; IALT肺癌验证集(544患者); WSI+RNAseq+CNV+甲基化数据},
+  metrics = {泛癌分型AUC=99.5±0.9 (多模态); 生存预测C-index=0.68±0.02 (IALT验证集); 通路富集分析FDR<0.01}
+}
+
+@article{BenRabah2025,
+  number = {08},
+  title = {A Multimodal Deep Learning Model for the Classification of Breast Cancer Subtypes},
+  keywords = {breast cancer, molecular subtype classification, deep learning, artificial intelligence, multimodal, personalized medicine},
+  abstract = { Breast cancer is a heterogeneous disease with distinct molecular
+subtypes, each requiring tailored therapeutic strategies. Accurate classification of these
+subtypes is crucial for optimizing treatment and improving patient outcomes. While
+immunohistochemistry remains the gold standard for subtyping, it is invasive and may not
+fully capture tumor heterogeneity. Artificial Intelligence (AI), particularly Deep Learning
+(DL), offers a promising non-invasive alternative by analyzing medical imaging data.
+Methods: In this study, we propose a multimodal DL model that integrates mammography
+images with clinical metadata to classify breast lesions into five categories: benign, luminal
+A, luminal B, HER2-enriched, and triple-negative. Using the publicly available Chinese
+Mammography Database (CMMD), our model was trained and evaluated on a dataset of
+4056 images from 1775 patients. Results: The proposed multimodal approach significantly
+outperformed a unimodal model based solely on mammography images, achieving an
+AUC of 88.87% for multiclass classification of these five categories, compared to 61.3%
+AUC for the unimodal model. Conclusions: These findings highlight the potential of
+multimodal AI-driven approaches for non-invasive breast cancer subtype classification,
+paving the way for improved diagnostic precision and personalized treatment strategies},
+  author = {Chaima Ben Rabah and Aamenah Sattar and Ahmed Ibrahim and Ahmed Serag},
+  year = {2025},
+  journal = {Diagnostics},
+  doi = {10.3390/diagnostics15080995},
+  url = {https://doi.org/10.3390/diagnostics15080995},
+  note = {Contribution: 首次融合乳腺钼靶图像与临床元数据（年龄、肿瘤类型）实现非侵入性乳腺癌亚型分类；提出三组件CNN架构（Xception图像编码器+元数据编码器+分类网络）；代码开源: https://github.com/serag-ai/Multimodal-BCClassifier},
+  model = {Xception(图像特征提取), 元数据编码器(年龄二值化+肿瘤类型编码), 特征拼接融合, Adam优化器, 加权交叉熵损失},
+  dataset = {CMMD(4056张乳腺钼靶图像, 224×224分辨率, 1775例患者); 类别:良性/luminal A/luminal B/HER2-enriched/TN; 划分:训练集72%(2920张)/验证集18%(730张)/测试集10%(406张)},
+  metrics = {多模态AUC=88.87%, 准确率=63.79%, F1=52%; 单模态AUC=61.3%; 较Mota et al. AUC提升28.25%}
+}
+
+@article{Boehm2025,
+  number = {09},
+  title = {Multimodal histopathologic models stratify hormone receptor-positive early breast cancer},
+  keywords = {},
+  abstract = {The Oncotype DX® Recurrence Score (RS) is an assay for hormone receptorpositive early breast cancer with extensively validated predictive and prognostic value. However, its cost and lag time have limited global adoption, and
+previous attempts to estimate it using clinicopathologic variables have had
+limited success. To address this, we assembled 6172 cases across three institutions and developed Orpheus, a multimodal deep learning tool to infer the
+RS from H&E whole-slide images. Our model identifies TAILORx high-risk cases
+(RS > 25) with an area under the curve (AUC) of 0.89, compared to a leading
+clinicopathologic nomogram with 0.73. Furthermore, in patients with RS ≤ 25,
+Orpheus ascertains risk of metastatic recurrence more accurately than the RS
+itself (0.75 vs 0.49 mean time-dependent AUC). These findings have the
+potential to guide adjuvant therapy for high-risk cases and tailor surveillance
+for patients at elevated metastatic recurrence risk.},
+  author = {Kevin M. Boehm and Omar S. M. El Nahhas and Antonio Marra and Michele Waters and Justin Jee and Lior Braunstein and Nikolaus Schultz and Pier Selenica and Hannah Y. Wen and Britta Weigelt and Evan D. Paul and Pavol Cekan and Ramona Erber and Chiara M. L. Loeffler and Elena Guerini-Rocco and Nicola Fusco and Chiara Frascarelli and Eltjona Mane and Elisabetta Munzone and Silvia Dellapasqua and Paola Zagami and Giuseppe Curigliano and Pedram Razavi and Jorge S. Reis-Filho and Fresia Pareja and Sarat Chandarlapaty and Sohrab P. Shah and Jakob Nikolas Kather},
+  year = {2025},
+  journal = {Nature Communications},
+  doi = {10.1038/s41467-025-57283-x},
+  url = {https://doi.org/10.1038/s41467-025-57283-x},
+  note = {Contribution: 提出Orpheus多模态模型，整合病理图像与文本报告，实现激素受体阳性乳腺癌风险分层，高风险识别AUC达0.89，转移预测时间依赖AUC较Oncotype DX提升53%},
+  model = {CTransPath+Transformer(视觉), PathologyBERT(文本), 张量融合(多模态)},
+  dataset = {MSK-BRCA(5145例); IEO-BRCA(452例); MDX-BRCA(575例); WSI+病理报告文本+Oncotype DX结果},
+  metrics = {高风险识别AUC=0.89(多模态); 时间依赖AUC=0.75(转移预测); 对比Oncotype DX提升53%}
+}
+
+@article{Ding2023,
+  number = {10},
+  title = {Pathology-and-genomics Multimodal Transformer for Survival Outcome Prediction},
+  keywords = {Histopathological image analysis, Multimodal learning, Cancer diagnosis, Survival prediction},
+  abstract = {Survival outcome assessment is challenging and inherently
+associated with multiple clinical factors (e.g., imaging and genomics
+biomarkers) in cancer. Enabling multimodal analytics promises to reveal novel predictive patterns of patient outcomes. In this study, we
+propose a multimodal transformer (PathOmics) integrating pathology
+and genomics insights into colon-related cancer survival prediction. We
+emphasize the unsupervised pretraining to capture the intrinsic interaction between tissue microenvironments in gigapixel whole slide images (WSIs) and a wide range of genomics data (e.g., mRNA-sequence,
+copy number variant, and methylation). After the multimodal knowledge
+aggregation in pretraining, our task-specific model finetuning could expand the scope of data utility applicable to both multi- and single-modal
+data (e.g., image- or genomics-only). We evaluate our approach on both
+TCGA colon and rectum cancer cohorts, showing that the proposed approach is competitive and outperforms state-of-the-art studies. Finally,
+our approach is desirable to utilize the limited number of finetuned samples towards data-efficient analytics for survival outcome prediction},
+  author = {Kexin Ding and Mu Zhou and Dimitris N. Metaxas and Shaoting Zhang},
+  year = {2023},
+  journal = {MICCAI 2023(Conference Paper)},
+  doi = {10.1007/978-3-031-43987-2_60},
+  url = {https://conferences.miccai.org/2023/papers/485-Paper1847.html},
+  note = {Contribution: 提出PathOmics多模态框架，通过无监督预训练融合病理图像与基因组数据，支持多模态/单模态微调，在有限样本下实现高效生存预测},
+  model = {ResNet50(图像特征), SNN(基因组特征), Transformer编码器, MSE损失融合},
+  dataset = {TCGA-COAD(426例); TCGA-READ(145例); WSI+mRNA+CNA+甲基化数据},
+  metrics = {多模态C-index=0.673(TCGA-COAD); 单模态图像C-index=0.7485(TCGA-READ); 50%数据效率C-index=0.648}
+}
